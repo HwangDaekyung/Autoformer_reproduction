@@ -15,6 +15,14 @@
 
 입력 `x_enc [B, 96, 7]`이 직접 구현한 코드를 지나며 어떻게 바뀌는지 따라가는 영상입니다. 분해(이동평균) → 디코더 초기값(최근 48칸 + 미래 96칸) → 인코더(추세는 버리고 계절만) → Auto-Correlation(top-k 지연으로 roll 후 가중합) → 디코더(추세 세 개 누적) → 계절 + 추세 = 최종 예측 순서로, 각 단계의 코드 줄과 텐서 모양을 함께 보여 줍니다. 이미지를 누르면 영상 파일이 열립니다.
 
+### 논문 발표 자료
+
+[Autoformer 발표 슬라이드 (PDF, 58쪽)](docs/Autoformer_slides.pdf)
+
+시계열 분해(Series Decomposition)와 Auto-Correlation의 아이디어, 논문 식과 공식 코드의 대응, 실험 결과를 정리한 발표 자료입니다.
+
+> 슬라이드에 실린 논문 그림(Figure 1, 3, 5, 6, 7)과 표의 저작권은 원 저자(Wu et al., NeurIPS 2021)에게 있으며, 이 저장소의 MIT 라이선스 대상이 아닙니다. 코드 발췌는 [thuml/Autoformer](https://github.com/thuml/Autoformer)에서 가져와 요약한 것입니다.
+
 ---
 
 ## 1. 구성
@@ -23,6 +31,7 @@
 Autoformer_reproduction/
 ├── README.md
 ├── docs/
+│   ├── Autoformer_slides.pdf           # 논문 발표 슬라이드 (58쪽)
 │   └── autoformer_flow.mp4             # 모델 흐름 설명 영상 (1분)
 ├── notebooks/
 │   └── Autoformer_from_scratch.ipynb   # 직접 구현 + 실험 노트북 (Colab), 섹션 12~24는 추가 실험
